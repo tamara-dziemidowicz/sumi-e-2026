@@ -37,7 +37,7 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 16px 16px 28px;
+      padding: 12px 16px 28px;
       line-height: 1.35;
     }
 
@@ -48,6 +48,37 @@
       flex-direction: column;
       align-items: center;
       text-align: center;
+    }
+
+    /* Dyskretny przełącznik języków */
+    .lang-switcher {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .lang-btn {
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--ink-soft);
+      font-family: var(--font-hand);
+      font-size: 1.15rem;
+      font-weight: 600;
+      padding: 2px 10px;
+      border-radius: 3px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .lang-btn:hover {
+      color: var(--ink);
+      border-color: var(--border);
+    }
+
+    .lang-btn.active {
+      color: var(--seal-red);
+      border-color: var(--seal-red);
+      background: rgba(181, 51, 42, 0.05);
     }
 
     /* Karta z obrazem — całość mieści się na jednym ekranie bez przewijania */
@@ -69,15 +100,15 @@
       width: auto;
       height: auto;
       max-width: 100%;
-      max-height: calc(100vh - 108px);
-      max-height: calc(100dvh - 108px);
+      max-height: calc(100vh - 148px);
+      max-height: calc(100dvh - 148px);
       transition: opacity 0.8s ease, transform 0.9s ease;
     }
 
     .artwork-frame.opened img {
       opacity: 0.92;
-      max-height: calc(68vh);
-      max-height: calc(68dvh);
+      max-height: calc(64vh);
+      max-height: calc(64dvh);
     }
 
     /* Klikalny obszar dokładnie nad czerwoną pieczęcią 玉絵 (lewy dolny róg) */
@@ -129,7 +160,7 @@
       100% { transform: scale(1); opacity: 0.25; }
     }
 
-    /* Podpowiedź pod obrazem — zawsze widoczna na pierwszym ekranie */
+    /* Podpowiedź pod obrazem */
     .hint {
       margin-top: 14px;
       font-size: 1.5rem;
@@ -253,6 +284,12 @@
 </head>
 <body>
   <main class="container">
+    <nav class="lang-switcher" aria-label="Wybór języka / Language / Язык">
+      <button type="button" class="lang-btn active" data-lang="pl">PL</button>
+      <button type="button" class="lang-btn" data-lang="ru">RU</button>
+      <button type="button" class="lang-btn" data-lang="en">EN</button>
+    </nav>
+
     <div class="artwork-frame" id="artworkFrame">
       <img src="koza-enso.jpg" alt="Sumi-e — Kozioł na szczycie pod okręgiem ensō, pieczęć Tama-e">
       <button
@@ -264,26 +301,20 @@
       ></button>
     </div>
 
-    <p class="hint" id="hint">
-      Dotknij czerwonej pieczęci <span>玉絵</span>, żeby otworzyć życzenia
-    </p>
+    <p class="hint" id="hint"></p>
 
     <section class="greeting-panel" id="greetingPanel" aria-live="polite">
-      <h1 class="greeting-title">Ciepłych Świąt i dobrego Roku Kozy 2027</h1>
-      <p class="greeting-text">
-        Niech te Święta będą jak dobra kreska tuszem na czystym papierze — prosta,
-        spokojna i bez pośpiechu. Życzę Ci dużo oddechu, bliskości i czasu dokładnie
-        takiego, jakiego teraz potrzebujesz.
-      </p>
+      <h1 class="greeting-title" id="greetingTitle"></h1>
+      <p class="greeting-text" id="greetingText"></p>
       <p class="signature">
         Tamara · <strong>玉絵</strong> (Tama-e)
       </p>
 
-      <p class="thoughts-label">Wybierz krótką myśl na zimę:</p>
+      <p class="thoughts-label" id="thoughtsLabel"></p>
       <div class="thoughts-buttons">
-        <button type="button" class="thought-btn" data-key="spokoj">Spokój</button>
-        <button type="button" class="thought-btn" data-key="cieplo">Ciepło</button>
-        <button type="button" class="thought-btn" data-key="czas">Dobry czas</button>
+        <button type="button" class="thought-btn" data-key="spokoj" id="btnSpokoj"></button>
+        <button type="button" class="thought-btn" data-key="cieplo" id="btnCieplo"></button>
+        <button type="button" class="thought-btn" data-key="czas" id="btnCzas"></button>
       </div>
 
       <p class="thought-box" id="thoughtBox"></p>
@@ -291,20 +322,119 @@
   </main>
 
   <script>
+    const translations = {
+      pl: {
+        pageTitle: "玉絵 — Życzenia na Rok Kozy 2027",
+        hint: 'Dotknij czerwonej pieczęci <span>玉絵</span>, żeby otworzyć życzenia',
+        sealAria: "Dotknij pieczęci Tama-e, aby otworzyć życzenia",
+        sealTitle: "Dotknij pieczęci 玉絵",
+        title: "Ciepłych Świąt i dobrego Roku Kozy 2027",
+        text: "Niech te Święta będą jak dobra kreska tuszem na czystym papierze — prosta, spokojna i bez pośpiechu. Życzę Ci dużo oddechu, bliskości i czasu dokładnie takiego, jakiego teraz potrzebujesz.",
+        thoughtsLabel: "Wybierz krótką myśl na zimę:",
+        buttons: {
+          spokoj: "Spokój",
+          cieplo: "Ciepło",
+          czas: "Dobry czas"
+        },
+        thoughts: {
+          spokoj: "Niech wszystko, co głośne i pilne, poczeka na swoją kolej. Teraz wystarczy cisza, ciepły kubek i kilka spokojnych oddechów.",
+          cieplo: "Niech obok będą ludzie, przy których nie trzeba nic udawać — i wieczory, w których po prostu dobrze jest pobyć razem.",
+          czas: "Niech nadchodzący rok przyniesie mniej biegu, a więcej chwil, które zostają w pamięci na długo."
+        }
+      },
+      ru: {
+        pageTitle: "玉絵 — Поздравления с Годом Козы 2027",
+        hint: 'Коснитесь красной печати <span>玉絵</span>, чтобы открыть пожелания',
+        sealAria: "Коснитесь печати Tama-e, чтобы открыть пожелания",
+        sealTitle: "Коснитесь печати 玉絵",
+        title: "Тёплых праздников и доброго Года Козы 2027",
+        text: "Пусть эти дни будут как хороший мазок тушью на чистой бумаге — простыми, спокойными и без спешки. Желаю тебе лёгкого дыхания, близости и времени именно такого, какое сейчас нужно.",
+        thoughtsLabel: "Выбери короткую мысль на зиму:",
+        buttons: {
+          spokoj: "Спокойствие",
+          cieplo: "Тепло",
+          czas: "Доброе время"
+        },
+        thoughts: {
+          spokoj: "Пусть всё шумное и срочное подождёт своей очереди. Сейчас достаточно тишины, тёплой кружки и нескольких спокойных вдохов.",
+          cieplo: "Пусть рядом будут люди, с которыми не нужно притворяться, и вечера, в которые просто хорошо быть вместе.",
+          czas: "Пусть наступающий год принесёт меньше суеты и больше мгновений, которые надолго остаются в памяти."
+        }
+      },
+      en: {
+        pageTitle: "玉絵 — Warm Wishes for the Year of the Goat 2027",
+        hint: 'Tap the red seal <span>玉絵</span> to open your wishes',
+        sealAria: "Tap the Tama-e seal to open your wishes",
+        sealTitle: "Tap the seal 玉絵",
+        title: "Warm Holidays and a Good Year of the Goat 2027",
+        text: "May these days be like a clean brushstroke of ink on blank paper — simple, calm, and unhurried. Wishing you space to breathe, closeness, and time shaped just the way you need it.",
+        thoughtsLabel: "Choose a short thought for winter:",
+        buttons: {
+          spokoj: "Peace",
+          cieplo: "Warmth",
+          czas: "Good times"
+        },
+        thoughts: {
+          spokoj: "Let everything loud and urgent wait its turn. For now, silence, a warm cup, and a few slow breaths are enough.",
+          cieplo: "May you be surrounded by people with whom you can simply be yourself — and evenings where being together feels effortless.",
+          czas: "May the coming year bring less rushing and more moments that stay with you long after they pass."
+        }
+      }
+    };
+
     const sealBtn = document.getElementById("sealBtn");
     const artworkFrame = document.getElementById("artworkFrame");
     const hint = document.getElementById("hint");
     const greetingPanel = document.getElementById("greetingPanel");
+    const greetingTitle = document.getElementById("greetingTitle");
+    const greetingText = document.getElementById("greetingText");
+    const thoughtsLabel = document.getElementById("thoughtsLabel");
     const thoughtButtons = document.querySelectorAll(".thought-btn");
     const thoughtBox = document.getElementById("thoughtBox");
+    const langButtons = document.querySelectorAll(".lang-btn");
 
-    const thoughts = {
-      spokoj: "Niech wszystko, co głośne i pilne, poczeka na swoją kolej. Teraz wystarczy cisza, ciepły kubek i kilka spokojnych oddechów.",
-      cieplo: "Niech obok będą ludzie, przy których nie trzeba nic udawać — i wieczory, w których po prostu dobrze jest pobyć razem.",
-      czas: "Niech nadchodzący rok przyniesie mniej biegu, a więcej chwil, które zostają w pamięci na długo."
-    };
-
+    let currentLang = "pl";
+    let activeThoughtKey = null;
     let opened = false;
+
+    function applyLanguage(lang) {
+      if (!translations[lang]) lang = "pl";
+      currentLang = lang;
+      const t = translations[lang];
+
+      document.documentElement.lang = lang;
+      document.title = t.pageTitle;
+      hint.innerHTML = t.hint;
+      sealBtn.setAttribute("aria-label", t.sealAria);
+      sealBtn.setAttribute("title", t.sealTitle);
+      greetingTitle.textContent = t.title;
+      greetingText.textContent = t.text;
+      thoughtsLabel.textContent = t.thoughtsLabel;
+
+      document.getElementById("btnSpokoj").textContent = t.buttons.spokoj;
+      document.getElementById("btnCieplo").textContent = t.buttons.cieplo;
+      document.getElementById("btnCzas").textContent = t.buttons.czas;
+
+      if (activeThoughtKey) {
+        thoughtBox.textContent = t.thoughts[activeThoughtKey];
+      }
+
+      langButtons.forEach((b) => {
+        b.classList.toggle("active", b.getAttribute("data-lang") === lang);
+      });
+    }
+
+    // Sprawdź parametr ?lang=ru lub ?lang=en w linku
+    const urlParams = new URLSearchParams(window.location.search);
+    const initialLang = urlParams.get("lang");
+    applyLanguage(initialLang && translations[initialLang] ? initialLang : "pl");
+
+    langButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const lang = btn.getAttribute("data-lang");
+        applyLanguage(lang);
+      });
+    });
 
     sealBtn.addEventListener("click", () => {
       if (opened) return;
@@ -327,13 +457,14 @@
     thoughtButtons.forEach((btn) => {
       btn.addEventListener("click", () => {
         const key = btn.getAttribute("data-key");
+        activeThoughtKey = key;
 
         thoughtButtons.forEach((b) => b.classList.remove("active"));
         btn.classList.add("active");
 
         thoughtBox.classList.remove("show");
         setTimeout(() => {
-          thoughtBox.textContent = thoughts[key];
+          thoughtBox.textContent = translations[currentLang].thoughts[key];
           thoughtBox.classList.add("show");
         }, 160);
       });
