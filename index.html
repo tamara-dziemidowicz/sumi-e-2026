@@ -18,13 +18,7 @@
       --border: #dcd6ca;
       --font-hand: "Caveat", "Segoe Print", "Bradley Hand", cursive;
     }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
+    * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       min-height: 100vh;
       background:
@@ -40,7 +34,6 @@
       padding: 12px 16px 28px;
       line-height: 1.35;
     }
-
     .container {
       width: 100%;
       max-width: 720px;
@@ -49,14 +42,7 @@
       align-items: center;
       text-align: center;
     }
-
-    /* Dyskretny przełącznik języków */
-    .lang-switcher {
-      display: flex;
-      gap: 6px;
-      margin-bottom: 10px;
-    }
-
+    .lang-switcher { display: flex; gap: 6px; margin-bottom: 10px; }
     .lang-btn {
       background: transparent;
       border: 1px solid transparent;
@@ -69,19 +55,12 @@
       cursor: pointer;
       transition: all 0.2s ease;
     }
-
-    .lang-btn:hover {
-      color: var(--ink);
-      border-color: var(--border);
-    }
-
+    .lang-btn:hover { color: var(--ink); border-color: var(--border); }
     .lang-btn.active {
       color: var(--seal-red);
       border-color: var(--seal-red);
       background: rgba(181, 51, 42, 0.05);
     }
-
-    /* Karta z obrazem — całość mieści się na jednym ekranie bez przewijania */
     .artwork-frame {
       position: relative;
       display: inline-block;
@@ -89,12 +68,9 @@
       background: var(--card-bg);
       border-radius: 6px;
       overflow: hidden;
-      box-shadow:
-        0 18px 40px rgba(31, 31, 29, 0.12),
-        0 2px 6px rgba(31, 31, 29, 0.06);
+      box-shadow: 0 18px 40px rgba(31, 31, 29, 0.12), 0 2px 6px rgba(31, 31, 29, 0.06);
       transition: transform 0.6s ease;
     }
-
     .artwork-frame img {
       display: block;
       width: auto;
@@ -104,14 +80,7 @@
       max-height: calc(100dvh - 148px);
       transition: opacity 0.8s ease, transform 0.9s ease;
     }
-
-    .artwork-frame.opened img {
-      opacity: 0.92;
-      max-height: calc(64vh);
-      max-height: calc(64dvh);
-    }
-
-    /* Klikalny obszar dokładnie nad czerwoną pieczęcią 玉絵 (lewy dolny róg) */
+    .artwork-frame.opened img { opacity: 0.92; max-height: calc(64vh); max-height: calc(64dvh); }
     .seal-hotspot {
       position: absolute;
       left: 7%;
@@ -126,58 +95,28 @@
       animation: sealPulse 2.2s ease-in-out infinite;
       transition: transform 0.25s ease, background 0.25s ease, opacity 0.4s ease;
     }
-
-    .seal-hotspot:hover,
-    .seal-hotspot:focus-visible {
+    .seal-hotspot:hover, .seal-hotspot:focus-visible {
       background: rgba(181, 51, 42, 0.16);
       transform: scale(1.06);
     }
-
-    .seal-hotspot.pressed {
-      animation: sealStamp 0.45s ease forwards;
-    }
-
+    .seal-hotspot.pressed { animation: sealStamp 0.45s ease forwards; }
     .artwork-frame.opened .seal-hotspot {
       animation: none;
       border-color: transparent;
       background: transparent;
     }
-
     @keyframes sealPulse {
-      0%, 100% {
-        box-shadow: 0 0 0 0 var(--seal-glow);
-        opacity: 0.9;
-      }
-      50% {
-        box-shadow: 0 0 0 11px rgba(181, 51, 42, 0);
-        opacity: 1;
-      }
+      0%, 100% { box-shadow: 0 0 0 0 var(--seal-glow); opacity: 0.9; }
+      50% { box-shadow: 0 0 0 11px rgba(181, 51, 42, 0); opacity: 1; }
     }
-
     @keyframes sealStamp {
-      0%   { transform: scale(1.18); opacity: 0.85; }
-      55%  { transform: scale(0.92); opacity: 1; }
+      0% { transform: scale(1.18); opacity: 0.85; }
+      55% { transform: scale(0.92); opacity: 1; }
       100% { transform: scale(1); opacity: 0.25; }
     }
-
-    /* Podpowiedź pod obrazem */
-    .hint {
-      margin-top: 14px;
-      font-size: 1.5rem;
-      color: var(--ink-soft);
-      transition: opacity 0.5s ease;
-    }
-
-    .hint span {
-      color: var(--seal-red);
-      font-weight: 700;
-    }
-
-    .hint.hidden {
-      display: none;
-    }
-
-    /* Sekcja życzeń odkrywana po kliknięciu pieczęci */
+    .hint { margin-top: 14px; font-size: 1.5rem; color: var(--ink-soft); transition: opacity 0.5s ease; }
+    .hint span { color: var(--seal-red); font-weight: 700; }
+    .hint.hidden { display: none; }
     .greeting-panel {
       display: none;
       width: 100%;
@@ -192,56 +131,14 @@
       transform: translateY(14px);
       transition: opacity 0.8s ease, transform 0.8s ease;
     }
-
-    .greeting-panel.visible {
-      display: block;
-    }
-
-    .greeting-panel.fade-in {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    .greeting-title {
-      font-size: 1.95rem;
-      font-weight: 700;
-      color: var(--seal-red);
-      margin-bottom: 12px;
-      line-height: 1.15;
-    }
-
-    .greeting-text {
-      font-size: 1.55rem;
-      color: var(--ink);
-      margin-bottom: 14px;
-      line-height: 1.3;
-    }
-
-    .signature {
-      font-size: 1.45rem;
-      color: var(--ink-soft);
-      margin-bottom: 20px;
-    }
-
-    .signature strong {
-      color: var(--seal-red);
-      letter-spacing: 0.06em;
-    }
-
-    /* 3 przyciski myśli */
-    .thoughts-label {
-      font-size: 1.28rem;
-      color: var(--ink-soft);
-      margin-bottom: 10px;
-    }
-
-    .thoughts-buttons {
-      display: flex;
-      gap: 10px;
-      justify-content: center;
-      flex-wrap: wrap;
-    }
-
+    .greeting-panel.visible { display: block; }
+    .greeting-panel.fade-in { opacity: 1; transform: translateY(0); }
+    .greeting-title { font-size: 1.95rem; font-weight: 700; color: var(--seal-red); margin-bottom: 12px; line-height: 1.15; }
+    .greeting-text { font-size: 1.55rem; color: var(--ink); margin-bottom: 14px; line-height: 1.3; }
+    .signature { font-size: 1.45rem; color: var(--ink-soft); margin-bottom: 20px; }
+    .signature strong { color: var(--seal-red); letter-spacing: 0.06em; }
+    .thoughts-label { font-size: 1.28rem; color: var(--ink-soft); margin-bottom: 10px; }
+    .thoughts-buttons { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
     .thought-btn {
       background: transparent;
       border: 1.5px solid var(--ink);
@@ -254,17 +151,8 @@
       cursor: pointer;
       transition: all 0.25s ease;
     }
-
-    .thought-btn:hover {
-      background: rgba(31, 31, 29, 0.06);
-    }
-
-    .thought-btn.active {
-      background: var(--ink);
-      color: var(--card-bg);
-      border-color: var(--ink);
-    }
-
+    .thought-btn:hover { background: rgba(31, 31, 29, 0.06); }
+    .thought-btn.active { background: var(--ink); color: var(--card-bg); border-color: var(--ink); }
     .thought-box {
       margin-top: 16px;
       min-height: 82px;
@@ -276,10 +164,7 @@
       opacity: 0;
       transition: opacity 0.4s ease;
     }
-
-    .thought-box.show {
-      opacity: 1;
-    }
+    .thought-box.show { opacity: 1; }
   </style>
 </head>
 <body>
@@ -289,38 +174,24 @@
       <button type="button" class="lang-btn" data-lang="ru">RU</button>
       <button type="button" class="lang-btn" data-lang="en">EN</button>
     </nav>
-
     <div class="artwork-frame" id="artworkFrame">
       <img src="koza-enso.jpg" alt="Sumi-e — Kozioł na szczycie pod okręgiem ensō, pieczęć Tama-e">
-      <button
-        type="button"
-        class="seal-hotspot"
-        id="sealBtn"
-        aria-label="Dotknij pieczęci Tama-e, aby otworzyć życzenia"
-        title="Dotknij pieczęci 玉絵"
-      ></button>
+      <button type="button" class="seal-hotspot" id="sealBtn" aria-label="Dotknij pieczęci Tama-e, aby otworzyć życzenia" title="Dotknij pieczęci 玉絵"></button>
     </div>
-
     <p class="hint" id="hint"></p>
-
     <section class="greeting-panel" id="greetingPanel" aria-live="polite">
       <h1 class="greeting-title" id="greetingTitle"></h1>
       <p class="greeting-text" id="greetingText"></p>
-      <p class="signature">
-        Tamara · <strong>玉絵</strong> (Tama-e)
-      </p>
-
+      <p class="signature">Tamara · <strong>玉絵</strong> (Tama-e)</p>
       <p class="thoughts-label" id="thoughtsLabel"></p>
       <div class="thoughts-buttons">
         <button type="button" class="thought-btn" data-key="spokoj" id="btnSpokoj"></button>
         <button type="button" class="thought-btn" data-key="cieplo" id="btnCieplo"></button>
         <button type="button" class="thought-btn" data-key="czas" id="btnCzas"></button>
       </div>
-
       <p class="thought-box" id="thoughtBox"></p>
     </section>
   </main>
-
   <script>
     const translations = {
       pl: {
@@ -331,11 +202,7 @@
         title: "Ciepłych Świąt i dobrego Roku Kozy 2027",
         text: "Niech te Święta będą jak dobra kreska tuszem na czystym papierze — prosta, spokojna i bez pośpiechu. Życzę Ci dużo oddechu, bliskości i czasu dokładnie takiego, jakiego teraz potrzebujesz.",
         thoughtsLabel: "Wybierz krótką myśl na zimę:",
-        buttons: {
-          spokoj: "Spokój",
-          cieplo: "Ciepło",
-          czas: "Dobry czas"
-        },
+        buttons: { spokoj: "Spokój", cieplo: "Ciepło", czas: "Dobry czas" },
         thoughts: {
           spokoj: "Niech wszystko, co głośne i pilne, poczeka na swoją kolej. Teraz wystarczy cisza, ciepły kubek i kilka spokojnych oddechów.",
           cieplo: "Niech obok będą ludzie, przy których nie trzeba nic udawać — i wieczory, w których po prostu dobrze jest pobyć razem.",
@@ -350,11 +217,7 @@
         title: "Тёплых праздников и доброго Года Козы 2027",
         text: "Пусть эти дни будут как один спокойный мазок тушью на чистой бумаге — простыми, светлыми и без суеты. Желаю тебе выдохнуть, почувствовать рядом тепло близких и провести это время именно так, как просит душа.",
         thoughtsLabel: "Выбери короткую мысль на зиму:",
-        buttons: {
-          spokoj: "Спокойствие",
-          cieplo: "Тепло",
-          czas: "Доброе время"
-        },
+        buttons: { spokoj: "Спокойствие", cieplo: "Тепло", czas: "Доброе время" },
         thoughts: {
           spokoj: "Пусть всё шумное и срочное подождёт своей очереди. Сейчас достаточно тишины, тёплой кружки и нескольких спокойных вдохов.",
           cieplo: "Пусть рядом будут люди, с которыми не нужно притворяться, и вечера, в которые просто хорошо быть вместе.",
@@ -369,11 +232,7 @@
         title: "Warm Holidays and a Good Year of the Goat 2027",
         text: "May these days be like a clean brushstroke of ink on blank paper — simple, calm, and unhurried. Wishing you space to breathe, closeness, and time shaped just the way you need it.",
         thoughtsLabel: "Choose a short thought for winter:",
-        buttons: {
-          spokoj: "Peace",
-          cieplo: "Warmth",
-          czas: "Good times"
-        },
+        buttons: { spokoj: "Peace", cieplo: "Warmth", czas: "Good times" },
         thoughts: {
           spokoj: "Let everything loud and urgent wait its turn. For now, silence, a warm cup, and a few slow breaths are enough.",
           cieplo: "May you be surrounded by people with whom you can simply be yourself — and evenings where being together feels effortless.",
@@ -381,7 +240,6 @@
         }
       }
     };
-
     const sealBtn = document.getElementById("sealBtn");
     const artworkFrame = document.getElementById("artworkFrame");
     const hint = document.getElementById("hint");
@@ -392,16 +250,13 @@
     const thoughtButtons = document.querySelectorAll(".thought-btn");
     const thoughtBox = document.getElementById("thoughtBox");
     const langButtons = document.querySelectorAll(".lang-btn");
-
     let currentLang = "pl";
     let activeThoughtKey = null;
     let opened = false;
-
     function applyLanguage(lang) {
       if (!translations[lang]) lang = "pl";
       currentLang = lang;
       const t = translations[lang];
-
       document.documentElement.lang = lang;
       document.title = t.pageTitle;
       hint.innerHTML = t.hint;
@@ -410,57 +265,32 @@
       greetingTitle.textContent = t.title;
       greetingText.textContent = t.text;
       thoughtsLabel.textContent = t.thoughtsLabel;
-
       document.getElementById("btnSpokoj").textContent = t.buttons.spokoj;
       document.getElementById("btnCieplo").textContent = t.buttons.cieplo;
       document.getElementById("btnCzas").textContent = t.buttons.czas;
-
-      if (activeThoughtKey) {
-        thoughtBox.textContent = t.thoughts[activeThoughtKey];
-      }
-
-      langButtons.forEach((b) => {
-        b.classList.toggle("active", b.getAttribute("data-lang") === lang);
-      });
+      if (activeThoughtKey) { thoughtBox.textContent = t.thoughts[activeThoughtKey]; }
+      langButtons.forEach((b) => { b.classList.toggle("active", b.getAttribute("data-lang") === lang); });
     }
-
     const urlParams = new URLSearchParams(window.location.search);
     const initialLang = urlParams.get("lang");
     applyLanguage(initialLang && translations[initialLang] ? initialLang : "pl");
-
-    langButtons.forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const lang = btn.getAttribute("data-lang");
-        applyLanguage(lang);
-      });
-    });
-
+    langButtons.forEach((btn) => { btn.addEventListener("click", () => { applyLanguage(btn.getAttribute("data-lang")); }); });
     sealBtn.addEventListener("click", () => {
       if (opened) return;
       opened = true;
-
       sealBtn.classList.add("pressed");
       artworkFrame.classList.add("opened");
       hint.classList.add("hidden");
-
       greetingPanel.classList.add("visible");
-      requestAnimationFrame(() => {
-        greetingPanel.classList.add("fade-in");
-      });
-
-      setTimeout(() => {
-        greetingPanel.scrollIntoView({ behavior: "smooth", block: "nearest" });
-      }, 280);
+      requestAnimationFrame(() => { greetingPanel.classList.add("fade-in"); });
+      setTimeout(() => { greetingPanel.scrollIntoView({ behavior: "smooth", block: "nearest" }); }, 280);
     });
-
     thoughtButtons.forEach((btn) => {
       btn.addEventListener("click", () => {
         const key = btn.getAttribute("data-key");
         activeThoughtKey = key;
-
         thoughtButtons.forEach((b) => b.classList.remove("active"));
         btn.classList.add("active");
-
         thoughtBox.classList.remove("show");
         setTimeout(() => {
           thoughtBox.textContent = translations[currentLang].thoughts[key];
